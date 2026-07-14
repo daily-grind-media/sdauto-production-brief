@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD Auto Style — Weekly Production Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;
+  --card:#111111;
+  --border:#1E1E1E;
+  --border-mid:#2A2A2A;
+  --copper:#BB725A;
+  --copper-light:#D4937D;
+  --copper-dark:#8A4F3B;
+  --white:#F5F3F0;
+  --muted:#777777;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased;}
+
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.04;mix-blend-mode:overlay;}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px);}
+section{padding:clamp(56px,9vw,120px) 0;position:relative;}
+
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.02em;line-height:0.98;}
+
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.42em;font-size:clamp(0.62rem,1.3vw,0.74rem);color:var(--copper);margin-bottom:clamp(18px,3vw,28px);display:flex;align-items:center;gap:14px;}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--copper);display:inline-block;}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-weight:300;letter-spacing:0.4em;color:var(--copper-dark);font-size:0.7rem;text-transform:uppercase;}
+
+h2.section-title{font-size:clamp(2.4rem,7vw,4.6rem);color:var(--white);margin-bottom:clamp(22px,3.4vw,38px);text-transform:uppercase;}
+.lead{font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(1rem,2vw,1.18rem);color:#cfccc6;max-width:64ch;margin-bottom:clamp(30px,4vw,48px);}
+p{font-weight:300;color:#bdbab4;}
+p strong{color:var(--white);font-weight:500;}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--copper-dark) 18%,var(--copper) 50%,var(--copper-dark) 82%,transparent);border:none;margin:0 auto;width:100%;opacity:0.55;}
+.divider-block{padding:0;}
+.divider-block .wrap{padding-top:0;padding-bottom:0;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ============ LOCKUP ============ */
+.lockup{display:flex;align-items:center;gap:14px;z-index:2;}
+.lockup-mark{display:flex;gap:3px;align-items:flex-end;height:26px;}
+.lockup-mark span{display:block;width:3px;background:var(--copper);border-radius:1px;animation:grind 2.2s ease-in-out infinite;}
+.lockup-mark span:nth-child(1){height:40%;animation-delay:0s;}
+.lockup-mark span:nth-child(2){height:75%;animation-delay:.2s;}
+.lockup-mark span:nth-child(3){height:55%;animation-delay:.4s;}
+.lockup-mark span:nth-child(4){height:100%;animation-delay:.6s;}
+@keyframes grind{0%,100%{transform:scaleY(1);opacity:0.85;}50%{transform:scaleY(0.45);opacity:1;}}
+.lockup-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.34em;font-size:0.82rem;color:var(--white);}
+
+/* ============ HERO ============ */
+header.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(36px,6vw,56px);padding-bottom:clamp(36px,6vw,56px);position:relative;}
+header.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:40%;background:radial-gradient(ellipse at 30% 100%,rgba(187,114,90,0.10),transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;}
+.hero-client{font-family:'Barlow Condensed',sans-serif;font-weight:400;letter-spacing:0.34em;text-transform:uppercase;color:var(--copper);font-size:clamp(0.8rem,2vw,1rem);margin-bottom:clamp(20px,3vw,30px);}
+.hero-title{font-size:clamp(3rem,11vw,7.4rem);text-transform:uppercase;color:var(--white);line-height:0.86;}
+.hero-title .row2{color:var(--copper);display:block;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);font-size:clamp(1.2rem,3vw,1.9rem);margin-top:clamp(20px,3vw,30px);max-width:44ch;line-height:1.35;}
+.hero-desc{font-family:'Barlow',sans-serif;font-weight:300;color:#bdbab4;font-size:clamp(0.95rem,1.6vw,1.08rem);margin-top:clamp(24px,3vw,32px);max-width:60ch;line-height:1.7;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,42px);margin-top:clamp(30px,4vw,46px);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.78rem;color:var(--muted);}
+.hero-meta span strong{color:var(--white);font-weight:500;}
+.scroll-hint{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.3em;font-size:0.68rem;color:var(--muted);display:flex;align-items:center;gap:12px;position:relative;z-index:2;}
+.scroll-hint::before{content:"";width:40px;height:1px;background:var(--copper-dark);}
+
+/* ============ FORM ELEMENTS ============ */
+.field{margin-bottom:clamp(20px,2.6vw,28px);}
+.field:last-child{margin-bottom:0;}
+label.flabel{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.22em;font-size:0.68rem;color:var(--copper);margin-bottom:10px;}
+.field-hint{font-family:'Barlow',sans-serif;font-size:0.82rem;color:var(--muted);margin-top:6px;font-weight:300;}
+
+input[type=text],input[type=url],input[type=date],input[type=email],textarea,select{
+  width:100%;background:#0c0c0c;border:1px solid var(--border);color:var(--white);
+  font-family:'Barlow',sans-serif;font-weight:300;font-size:0.98rem;line-height:1.6;
+  padding:13px 16px;border-radius:0;transition:border-color .4s ease,background .4s ease;
+  -webkit-appearance:none;appearance:none;}
+input::placeholder,textarea::placeholder{color:#5a5a5a;font-style:normal;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--copper);background:#0f0d0c;}
+textarea{resize:vertical;min-height:120px;}
+textarea.tall{min-height:170px;}
+input[type=date]{color-scheme:dark;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.04em;text-transform:uppercase;}
+select{background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23BB725A' stroke-width='1.8'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px;cursor:pointer;}
+
+.field-row{display:grid;gap:clamp(14px,2vw,20px);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+
+/* ============ PROJECT CARDS (dynamic) ============ */
+.proj-card,.prio-card{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:clamp(24px,3.2vw,34px);margin-bottom:clamp(16px,2vw,22px);transition:border-color .5s ease,transform .5s ease;}
+.proj-card::before,.prio-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));}
+.proj-card:hover,.prio-card:hover{border-color:var(--border-mid);}
+.pc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:16px;}
+.pc-index{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,4vw,2.3rem);color:var(--copper-dark);line-height:0.8;letter-spacing:0.04em;}
+.pc-label{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.24em;font-size:0.64rem;color:var(--muted);}
+.remove-btn{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.62rem;color:var(--muted);background:transparent;border:1px solid var(--border);padding:6px 14px;cursor:pointer;transition:all .35s ease;display:inline-flex;align-items:center;gap:7px;}
+.remove-btn:hover{border-color:var(--copper-dark);color:var(--copper-light);}
+.remove-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;}
+
+/* ============ ADD BUTTON ============ */
+.add-btn{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.2em;font-size:0.74rem;color:var(--copper);background:transparent;border:1px dashed var(--copper-dark);padding:15px 26px;cursor:pointer;transition:all .4s ease;display:inline-flex;align-items:center;gap:12px;width:100%;justify-content:center;margin-top:4px;}
+.add-btn:hover{border-color:var(--copper);background:linear-gradient(100deg,rgba(187,114,90,0.06),transparent 70%);color:var(--copper-light);}
+.add-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.add-btn.disabled{opacity:0.35;pointer-events:none;}
+
+/* ============ CHECKBOX GRID ============ */
+.check-grid{display:grid;gap:1px;background:var(--border);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--border);}
+.check-item{background:var(--card);padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .35s ease;user-select:none;}
+.check-item:hover{background:#151110;}
+.check-box{width:20px;height:20px;border:1px solid var(--copper-dark);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s ease;}
+.check-box svg{width:12px;height:12px;stroke:var(--black);fill:none;stroke-width:2.6;opacity:0;transition:opacity .2s ease;}
+.check-item input{position:absolute;opacity:0;pointer-events:none;}
+.check-item input:checked + .check-box{background:var(--copper);border-color:var(--copper);}
+.check-item input:checked + .check-box svg{opacity:1;}
+.check-text{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.12em;font-size:0.82rem;color:#cfccc6;}
+
+/* ============ RADIO PILLS ============ */
+.pill-group{display:flex;flex-wrap:wrap;gap:10px;}
+.pill{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.14em;font-size:0.72rem;color:#bdbab4;border:1px solid var(--border);padding:9px 20px;cursor:pointer;transition:all .35s ease;user-select:none;}
+.pill:hover{border-color:var(--copper-dark);}
+.pill input{position:absolute;opacity:0;pointer-events:none;}
+.pill.checked{background:var(--copper);border-color:var(--copper);color:var(--black);font-weight:500;}
+
+/* ============ ICON CHIP ============ */
+.icon-chip{width:50px;height:50px;border-radius:13px;background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.16),rgba(8,8,8,0.4));border:1px solid var(--copper-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.icon-chip svg{width:25px;height:25px;stroke:var(--copper);fill:none;stroke-width:1.6;}
+
+/* ============ PANEL ============ */
+.panel{border:1px solid var(--copper-dark);background:linear-gradient(120deg,rgba(187,114,90,0.10),transparent 60%);padding:clamp(30px,4.5vw,52px);}
+.tick-list{list-style:none;margin-top:8px;}
+.tick-list li{font-size:0.9rem;color:#bdbab4;padding:8px 0 8px 16px;position:relative;border-top:1px solid var(--border);}
+.tick-list li:first-child{border-top:none;}
+.tick-list li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:1px;background:var(--copper);}
+
+/* ============ DROPBOX CTA ============ */
+.dropbox-panel{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+.dropbox-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.cta-btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.2em;font-size:0.86rem;color:var(--black);background:linear-gradient(100deg,var(--copper-light),var(--copper));border:none;padding:17px 38px;cursor:pointer;transition:all .4s ease;display:inline-flex;align-items:center;gap:14px;text-decoration:none;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(187,114,90,0.22);}
+.cta-btn svg{width:18px;height:18px;stroke:var(--black);fill:none;stroke-width:1.8;}
+
+/* ============ SUBMIT ============ */
+.submit-wrap{text-align:center;padding-top:clamp(20px,3vw,30px);}
+.submit-btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.24em;font-size:clamp(0.9rem,2vw,1.05rem);color:var(--black);background:linear-gradient(100deg,var(--copper-light),var(--copper) 55%,var(--copper-dark));border:none;padding:clamp(20px,2.6vw,26px) clamp(40px,6vw,72px);cursor:pointer;transition:all .45s ease;display:inline-flex;align-items:center;gap:16px;position:relative;overflow:hidden;}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(187,114,90,0.28);}
+.submit-btn:disabled{opacity:0.6;cursor:wait;transform:none;box-shadow:none;}
+.submit-btn svg{width:20px;height:20px;stroke:var(--black);fill:none;stroke-width:1.8;}
+.submit-note{font-family:'Barlow',sans-serif;font-size:0.86rem;color:var(--muted);margin-top:22px;font-weight:300;}
+
+/* ============ SUCCESS PAGE ============ */
+.success-screen{display:none;min-height:100svh;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(60px,10vw,120px) clamp(20px,5vw,64px);position:relative;}
+.success-screen.active{display:flex;}
+.success-screen::after{content:"";position:absolute;top:0;left:0;right:0;height:55%;background:radial-gradient(ellipse at 50% 0%,rgba(187,114,90,0.14),transparent 70%);pointer-events:none;}
+.success-inner{position:relative;z-index:2;max-width:720px;}
+.success-check{width:76px;height:76px;border-radius:50%;border:1px solid var(--copper);display:flex;align-items:center;justify-content:center;margin:0 auto clamp(30px,4vw,40px);background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.18),rgba(8,8,8,0.4));}
+.success-check svg{width:38px;height:38px;stroke:var(--copper);fill:none;stroke-width:1.6;}
+.success-title{font-size:clamp(2.6rem,8vw,5rem);text-transform:uppercase;color:var(--white);line-height:0.9;}
+.success-sub{font-family:'Barlow',sans-serif;font-weight:300;color:#cfccc6;font-size:clamp(1rem,2vw,1.16rem);margin-top:clamp(22px,3vw,30px);line-height:1.7;max-width:56ch;margin-left:auto;margin-right:auto;}
+
+/* success timeline */
+.timeline{margin-top:clamp(46px,6vw,68px);display:flex;flex-direction:column;align-items:center;gap:0;}
+.tl-node{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.3rem,3.4vw,1.9rem);text-transform:uppercase;letter-spacing:0.04em;color:var(--white);line-height:1;padding:clamp(11px,1.6vw,15px) 0;transition:color .4s ease;}
+.tl-node.done{color:var(--copper);display:flex;align-items:center;gap:12px;}
+.tl-node.done svg{width:19px;height:19px;stroke:var(--copper);fill:none;stroke-width:2;}
+.tl-arrow{color:var(--copper-dark);font-size:clamp(0.9rem,2vw,1.2rem);line-height:1;}
+.success-close{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);font-size:clamp(1.15rem,2.6vw,1.5rem);margin-top:clamp(46px,6vw,68px);line-height:1.4;max-width:52ch;margin-left:auto;margin-right:auto;}
+
+/* ============ PRODUCTION PROCESS ============ */
+.process-sec{padding-top:clamp(48px,7vw,90px);padding-bottom:clamp(48px,7vw,90px);}
+.process-grid{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:clamp(10px,1.4vw,16px);}
+.process-step{flex:1 1 150px;min-width:150px;max-width:220px;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:clamp(22px,2.6vw,30px) clamp(18px,2vw,24px);transition:border-color .5s ease,transform .5s ease;}
+.process-step::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));}
+.process-step:hover{border-color:var(--border-mid);transform:translateY(-3px);}
+.process-step .ps-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4.4vw,2.7rem);color:var(--copper-dark);line-height:0.8;letter-spacing:0.03em;display:block;margin-bottom:14px;}
+.process-step .ps-name{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;font-size:clamp(0.8rem,1.5vw,0.92rem);color:var(--white);line-height:1.15;}
+.process-arrow{display:flex;align-items:center;color:var(--copper-dark);font-size:clamp(1rem,1.8vw,1.4rem);flex:0 0 auto;}
+.process-arrow svg{width:20px;height:20px;stroke:var(--copper-dark);fill:none;stroke-width:1.6;}
+@media(max-width:820px){
+  .process-grid{flex-direction:column;align-items:stretch;}
+  .process-step{max-width:none;flex:1 1 auto;}
+  .process-arrow{justify-content:center;padding:2px 0;}
+  .process-arrow svg{transform:rotate(90deg);}
+}
+footer{padding:clamp(50px,7vw,80px) 0 clamp(40px,5vw,60px);text-align:center;position:relative;border-top:1px solid var(--border);}
+footer .lockup{justify-content:center;}
+.footer-mark{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,3.4rem);color:var(--white);text-transform:uppercase;letter-spacing:0.04em;margin-top:clamp(24px,4vw,36px);}
+.footer-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:clamp(1rem,3vw,1.4rem);margin-top:10px;}
+.footer-meta{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.3em;font-size:0.66rem;color:var(--muted);margin-top:24px;}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:620px){
+  .pc-head{flex-wrap:wrap;}
+  .field-row{grid-template-columns:1fr;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+  .lockup-mark span{animation:none !important;}
+}
+@media print{
+  body{background:#fff;color:#000;}
+  .grain,header.hero::after{display:none;}
+  .reveal{opacity:1!important;transform:none!important;}
+  .proj-card,.prio-card,.panel,.card{break-inside:avoid;}
+  section{padding:24px 0;}
+  header.hero{min-height:auto;}
+  .hero-title,h2.section-title{color:#111;}
+  p,.lead{color:#333;}
+  .divider{opacity:1;}
+}
+
+/* ============ PHASE 2 EXTENSIONS (same design language) ============ */
+
+/* Table of contents / index chips */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.toc a{background:var(--card);padding:15px 18px;text-decoration:none;display:flex;align-items:baseline;gap:12px;transition:background .35s ease;}
+.toc a:hover{background:#151110;}
+.toc a .t-num{font-family:'Barlow Condensed',sans-serif;font-weight:300;letter-spacing:0.3em;color:var(--copper-dark);font-size:0.68rem;}
+.toc a .t-name{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.1em;font-size:0.82rem;color:#cfccc6;}
+
+/* Generic content card (glass) */
+.card{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:clamp(24px,3.2vw,36px);transition:border-color .5s ease,transform .5s ease;}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));}
+.card:hover{border-color:var(--border-mid);}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:1;margin-bottom:14px;}
+.card-sub{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.66rem;color:var(--copper);margin-bottom:18px;}
+.card p{margin-bottom:12px;}
+.card p:last-child{margin-bottom:0;}
+
+.card-grid{display:grid;gap:clamp(16px,2vw,22px);grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.card-grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+
+/* Micro label inside cards */
+.mlabel{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.22em;font-size:0.64rem;color:var(--copper);margin-bottom:9px;margin-top:22px;display:block;}
+.mlabel:first-of-type{margin-top:0;}
+
+/* Bulleted list styled like tick-list but standalone */
+.dgm-list{list-style:none;}
+.dgm-list li{font-size:0.95rem;color:#bdbab4;padding:9px 0 9px 20px;position:relative;border-top:1px solid var(--border);line-height:1.6;}
+.dgm-list li:first-child{border-top:none;}
+.dgm-list li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:1px;background:var(--copper);}
+.dgm-list.tight li{padding:6px 0 6px 18px;}
+.dgm-list.tight li::before{top:15px;}
+
+/* Ranked list (numbered, copper index) */
+.rank-list{list-style:none;counter-reset:rk;}
+.rank-list li{position:relative;padding:13px 0 13px 46px;border-top:1px solid var(--border);font-size:0.98rem;color:#cfccc6;line-height:1.6;}
+.rank-list li:first-child{border-top:none;}
+.rank-list li::before{counter-increment:rk;content:counter(rk);position:absolute;left:0;top:12px;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--copper);width:30px;text-align:center;line-height:1;}
+
+/* Decision log table */
+.dtable{width:100%;border-collapse:collapse;border:1px solid var(--border);font-size:0.92rem;}
+.dtable th{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.16em;font-size:0.66rem;color:var(--copper);text-align:left;padding:14px 18px;border-bottom:1px solid var(--border-mid);background:#0d0d0d;font-weight:500;vertical-align:bottom;}
+.dtable td{padding:15px 18px;border-bottom:1px solid var(--border);color:#bdbab4;vertical-align:top;line-height:1.55;}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable td:first-child{color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;font-size:0.82rem;white-space:nowrap;}
+.dtable td.decision{color:var(--copper-light);font-weight:400;}
+.dtable tbody tr{transition:background .35s ease;}
+.dtable tbody tr:hover{background:#0e0c0b;}
+.dtable-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);}
+.dtable-scroll .dtable{border:none;}
+
+/* Objective / stat blocks */
+.obj-grid{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.obj-cell{background:var(--card);padding:clamp(24px,3vw,32px);transition:background .35s ease;}
+.obj-cell:hover{background:#0f0d0c;}
+.obj-cell .oc-tag{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.64rem;color:var(--copper);margin-bottom:12px;}
+.obj-cell .oc-body{font-size:0.96rem;color:#cfccc6;line-height:1.65;}
+
+/* Priority row (numbered priority with title + body) */
+.prow{display:flex;gap:clamp(18px,3vw,30px);padding:clamp(22px,3vw,30px) 0;border-top:1px solid var(--border);align-items:flex-start;}
+.prow:first-child{border-top:none;}
+.prow .p-idx{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,6vw,3.6rem);color:var(--copper-dark);line-height:0.8;flex:0 0 auto;min-width:64px;}
+.prow .p-content{flex:1;}
+.prow .p-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:1.02;margin-bottom:10px;}
+.prow .p-content p{margin-bottom:10px;}
+.prow .p-content p:last-child{margin-bottom:0;}
+
+/* Timeline (production schedule) — vertical rail */
+.rail{position:relative;margin-top:clamp(20px,3vw,30px);}
+.rail::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--copper),var(--copper-dark));opacity:0.6;}
+.rail-item{position:relative;padding:0 0 clamp(26px,3.4vw,38px) clamp(44px,5vw,58px);}
+.rail-item:last-child{padding-bottom:0;}
+.rail-item::before{content:"";position:absolute;left:6px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--black);border:2px solid var(--copper);}
+.rail-time{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.66rem;color:var(--copper);margin-bottom:7px;}
+.rail-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.3rem,2.8vw,1.75rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:1.05;margin-bottom:9px;}
+.rail-item p{font-size:0.94rem;color:#bdbab4;line-height:1.6;}
+
+/* Shoot order chain (horizontal chips) */
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:clamp(16px,2vw,22px);}
+.chain .chip{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.12em;font-size:0.76rem;color:#cfccc6;background:var(--card);border:1px solid var(--border);padding:11px 18px;position:relative;}
+.chain .chip .c-n{color:var(--copper);font-weight:600;margin-right:8px;}
+.chain .arw{color:var(--copper-dark);font-size:0.9rem;}
+
+/* Confidence meter */
+.conf{display:inline-flex;align-items:center;gap:12px;margin-top:4px;}
+.conf .conf-num{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--copper);line-height:0.8;}
+.conf .conf-bar{width:120px;height:5px;background:var(--border);position:relative;overflow:hidden;}
+.conf .conf-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--copper),var(--copper-light));}
+.conf .conf-cap{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.6rem;color:var(--muted);}
+
+/* Ad package card */
+.ad-card{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:clamp(26px,3.4vw,40px);margin-bottom:clamp(18px,2.4vw,26px);transition:border-color .5s ease;}
+.ad-card::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--copper),var(--copper-dark));}
+.ad-card:hover{border-color:var(--border-mid);}
+.ad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:8px;}
+.ad-eyebrow{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.24em;font-size:0.64rem;color:var(--copper);margin-bottom:8px;}
+.ad-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,3.8vw,2.5rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:0.98;}
+.ad-cols{display:grid;gap:clamp(18px,2.4vw,30px);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px;}
+
+/* Emphasis / callout quote */
+.pull{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.4;padding:clamp(20px,3vw,30px) 0;max-width:60ch;}
+.pull-border{border-left:2px solid var(--copper-dark);padding-left:clamp(22px,3vw,32px);}
+
+/* Two-column supporting text */
+.split{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+
+/* Cheat sheet grid */
+.cheat-grid{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.cheat-cell{background:var(--card);padding:clamp(20px,2.6vw,28px);}
+.cheat-cell .ch-tag{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.64rem;color:var(--copper);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.cheat-cell .ch-tag::before{content:"";width:20px;height:1px;background:var(--copper);}
+.cheat-cell .dgm-list li{font-size:0.9rem;}
+
+/* Philosophy asset chips */
+.asset-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(16px,2vw,22px);}
+.asset-chip{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.14em;font-size:0.72rem;color:#cfccc6;border:1px solid var(--copper-dark);padding:9px 18px;background:linear-gradient(100deg,rgba(187,114,90,0.08),transparent 70%);}
+
+/* Doc navigation removed */
+
+/* Risk rows */
+.risk{padding:clamp(18px,2.4vw,24px) 0;border-top:1px solid var(--border);}
+.risk:first-child{border-top:none;}
+.risk .r-risk{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;font-size:0.98rem;color:var(--white);margin-bottom:8px;display:flex;gap:12px;align-items:baseline;}
+.risk .r-risk .r-x{color:var(--copper);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;}
+.risk .r-mit{font-size:0.94rem;color:#bdbab4;padding-left:26px;position:relative;line-height:1.6;}
+.risk .r-mit::before{content:"Mitigation";position:absolute;left:0;top:0;display:none;}
+.risk .r-mit .mtag{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.6rem;color:var(--copper);margin-right:8px;}
+
+/* Print refinements for report */
+@media print{
+  .card,.ad-card,.obj-cell,.prow,.rail-item,.cheat-cell,.risk{break-inside:avoid;}
+  .toc,.scroll-hint{display:none;}
+  .card::before,.ad-card::before,.card-grid .card::before{background:#8A4F3B;}
+  .dtable th{color:#8A4F3B;background:#f2f2f2;}
+  .dtable td{color:#222;}
+  .dtable td:first-child{color:#000;}
+  .dtable td.decision{color:#8A4F3B;}
+  .card-title,.ad-name,.rail-title,.prow .p-title,.card-title{color:#111;}
+  .dgm-list li,.rank-list li,.obj-cell .oc-body,.rail-item p{color:#333;}
+  .pull,.serif,.footer-tag,.success-close{color:#8A4F3B;}
+  .card,.obj-cell,.cheat-cell{background:#fff;border-color:#ccc;}
+  .mlabel,.ad-eyebrow,.card-sub,.rail-time,.oc-tag{color:#8A4F3B;}
+  .asset-chip,.chain .chip{color:#222;border-color:#bbb;background:#fff;}
+  section{padding:18px 0;}
+}
+/* ============ PHASE 2 BRIEF v2 — ACCORDIONS & PRIORITY (same design language) ============ */
+
+/* Priority indicators — subtle dot + label, copper-consistent */
+.pri{display:inline-flex;align-items:center;gap:7px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.16em;font-size:0.6rem;color:var(--muted);white-space:nowrap;vertical-align:middle;}
+.pri .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+.pri.high .dot{background:#C4553D;box-shadow:0 0 0 2px rgba(196,85,61,0.18);}
+.pri.med .dot{background:#5E7FA6;box-shadow:0 0 0 2px rgba(94,127,166,0.18);}
+.pri.opt .dot{background:#6b6b6b;box-shadow:0 0 0 2px rgba(120,120,120,0.14);}
+.pri.high{color:#C48070;}
+.pri.med{color:#8FA6C4;}
+.pri.opt{color:#8a8a8a;}
+/* inline mini-dot for list items */
+.pdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:middle;flex:0 0 auto;}
+.pdot.high{background:#C4553D;}
+.pdot.med{background:#5E7FA6;}
+.pdot.opt{background:#6b6b6b;}
+
+/* Priority legend */
+.legend{display:flex;flex-wrap:wrap;gap:clamp(14px,2.4vw,26px);margin-top:clamp(18px,2.4vw,26px);padding:16px 20px;border:1px solid var(--border);background:var(--card);}
+.legend .pri{font-size:0.64rem;}
+
+/* Accordion (glass, hairline, copper top-accent on open) */
+.acc{border:1px solid var(--border);background:var(--card);margin-bottom:clamp(12px,1.6vw,16px);position:relative;overflow:hidden;transition:border-color .5s ease;}
+.acc::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));transform:scaleX(0);transform-origin:left;transition:transform .5s ease;}
+.acc.open::before{transform:scaleX(1);}
+.acc:hover{border-color:var(--border-mid);}
+.acc-head{display:flex;align-items:center;gap:clamp(14px,2vw,22px);padding:clamp(20px,2.6vw,28px) clamp(20px,3vw,32px);cursor:pointer;user-select:none;list-style:none;}
+.acc-head::-webkit-details-marker{display:none;}
+.acc-idx{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.6vw,2.4rem);color:var(--copper-dark);line-height:0.8;flex:0 0 auto;min-width:42px;}
+.acc-titles{flex:1;min-width:0;}
+.acc-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.35rem,3vw,2rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:1.02;}
+.acc-sub{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.64rem;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;}
+.acc-chev{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--border-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .45s cubic-bezier(.2,.7,.2,1);}
+.acc-chev svg{width:15px;height:15px;stroke:var(--copper);fill:none;stroke-width:1.8;transition:transform .45s ease;}
+.acc.open .acc-chev{border-color:var(--copper);background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.16),transparent);}
+.acc.open .acc-chev svg{transform:rotate(180deg);}
+.acc-body{padding:0 clamp(20px,3vw,32px);max-height:0;overflow:hidden;opacity:0;transition:max-height .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease,padding .55s ease;}
+.acc.open .acc-body{max-height:20000px;opacity:1;padding-bottom:clamp(24px,3.2vw,36px);padding-top:4px;}
+.acc-body-inner{border-top:1px solid var(--border);padding-top:clamp(20px,2.6vw,28px);}
+
+/* Nested accordion (ads inside a project) — slightly inset */
+.acc.nested{background:#0d0d0d;}
+.acc.nested .acc-idx{font-size:clamp(1.2rem,2.6vw,1.6rem);min-width:34px;}
+.acc.nested .acc-title{font-size:clamp(1.1rem,2.4vw,1.5rem);}
+
+/* Sub-block label inside accordions */
+.block{margin-top:clamp(22px,3vw,30px);}
+.block:first-child{margin-top:0;}
+.block-label{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.24em;font-size:0.68rem;color:var(--copper);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.block-label::before{content:"";width:22px;height:1px;background:var(--copper);flex:0 0 auto;}
+
+/* Hook rows with confidence tier */
+.hook{padding:14px 0;border-top:1px solid var(--border);}
+.hook:first-child{border-top:none;}
+.hook-top{display:flex;gap:14px;align-items:baseline;}
+.hook-rank{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--copper);line-height:1;flex:0 0 auto;min-width:26px;}
+.hook-text{flex:1;color:#e2ded7;font-size:0.98rem;line-height:1.5;font-weight:300;}
+.hook-text .conf-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.14em;font-size:0.56rem;padding:2px 9px;border:1px solid var(--copper-dark);color:var(--copper-light);margin-left:8px;vertical-align:middle;white-space:nowrap;}
+.hook-text .conf-tag.med{border-color:var(--border-mid);color:var(--muted);}
+.hook-why{margin:8px 0 0 40px;font-size:0.88rem;color:#a8a49e;line-height:1.55;}
+.hook-why .wt{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.16em;font-size:0.58rem;color:var(--copper);margin-right:8px;}
+.hook-bank{margin-top:6px;}
+.hook-bank li{padding:8px 0 8px 40px;border-top:1px solid var(--border);position:relative;font-size:0.94rem;color:#bdbab4;line-height:1.5;list-style:none;}
+.hook-bank li::before{counter-increment:hb;content:counter(hb);position:absolute;left:8px;top:8px;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--copper-dark);}
+.hook-bank{counter-reset:hb 3;}
+
+/* two-col inside ad accordion */
+.ad-split{display:grid;gap:clamp(18px,2.6vw,30px);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+
+@media print{
+  .acc-body{max-height:none!important;opacity:1!important;padding:0 clamp(20px,3vw,32px) 20px!important;overflow:visible!important;}
+  .acc::before{transform:scaleX(1)!important;background:#8A4F3B!important;}
+  .acc-chev{display:none;}
+  .acc,.hook,.block{break-inside:avoid;}
+  .acc-title,.hook-text{color:#111;}
+  .hook-why,.hook-bank li{color:#333;}
+  .pri.high,.pri.med,.pri.opt{color:#333;}
+}
+
+</style>
+</head>
+<body>
+<svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="lockup reveal">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-client reveal">SD Auto Style · Production OS</div>
+    <h1 class="hero-title reveal">Weekly Production<br><span class="row2">Brief</span></h1>
+    <div class="hero-sub reveal">The command center for production day. Everything for a vehicle in one place.</div>
+    <p class="hero-desc reveal">A production operating system, not a document to read top to bottom. Open a project to see exactly what to capture for it — deliverables, ads, talking points, and must-have shots. Tap any section to expand; everything starts collapsed so you can scan fast and decide on your feet.</p>
+    <div class="hero-meta reveal">
+      <span>Hero <strong>Cybertruck PPF</strong></span>
+      <span>Shoot Window <strong>90–120 min</strong></span>
+      <span>Crew <strong>Solo + Optional Assist</strong></span>
+    </div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="scroll-hint reveal">Today's execution plan</div>
+  </div>
+</header>
+
+<section id="s01">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">01</span> Mission · Timeline · Order</div>
+    <h2 class="section-title reveal">Mission &amp;<br>Game Plan</h2>
+    <div class="pull pull-border reveal" style="max-width:70ch;">Leave with visible proof that SD Auto Style handles difficult, high-value vehicles with care and premium workmanship — Cybertruck as the authority anchor, Mercedes as the prestige layer, tint as the local-comfort layer. Proof, not hype.</div>
+<div class="legend reveal">
+  <span class="pri high"><span class="dot"></span>High</span> <span style="font-family:'Barlow',sans-serif;font-size:0.8rem;color:var(--muted);font-weight:300;">Must leave with it</span>
+  <span class="pri med"><span class="dot"></span>Medium</span> <span style="font-family:'Barlow',sans-serif;font-size:0.8rem;color:var(--muted);font-weight:300;">Capture if production allows</span>
+  <span class="pri opt"><span class="dot"></span>Optional</span> <span style="font-family:'Barlow',sans-serif;font-size:0.8rem;color:var(--muted);font-weight:300;">Nice to have</span>
+</div>
+<div class="block reveal" style="margin-top:clamp(30px,4vw,46px);"><span class="block-label">Production Timeline · 90–120 min</span><div class="rail reveal"><div class="rail-item"><div class="rail-time"><span class="pri high"><span class="dot"></span>High</span> &nbsp; 10 min</div><div class="rail-title">Arrival &amp; Rapid Walkthrough</div><p>Confirm vehicle status, where each project sits, whether the Cybertruck has the strongest install-stage visuals, and any pickup-timing changes. Prevents wasting the first 20 minutes discovering key shots are gone.</p></div><div class="rail-item"><div class="rail-time"><span class="pri high"><span class="dot"></span>High</span> &nbsp; 30–35 min</div><div class="rail-title">Cybertruck Process + Reveal</div><p>Highest strategic value and most irreplaceable shots: prep, edge work, large-panel install, finishing, final walkaround. If too far along, jump to reveal, edge detail, and installer explanation.</p></div><div class="rail-item"><div class="rail-time"><span class="pri high"><span class="dot"></span>High</span> &nbsp; 10–15 min</div><div class="rail-title">Cybertruck Education Capture</div><p>Mike's PPF vs vinyl vs color PPF explanation beside the truck or with samples — same subject, minimal setup, yields ad + organic edits.</p></div><div class="rail-item"><div class="rail-time"><span class="pri high"><span class="dot"></span>High</span> &nbsp; 15–20 min</div><div class="rail-title">Paid Ads A-Roll</div><p>Primary A-roll for Cybertruck PPF, Why SD Auto Style, and tint while energy is cleanest and the bay is quietest. Shoot before fatigue or noise.</p></div><div class="rail-item"><div class="rail-time"><span class="pri med"><span class="dot"></span>Medium</span> &nbsp; 20–25 min</div><div class="rail-title">Mercedes Hero &amp; Social</div><p>Once Cybertruck essentials are locked: before/after, panel-detail beauty, premium reveal sequence over process coverage.</p></div><div class="rail-item"><div class="rail-time"><span class="pri med"><span class="dot"></span>Medium</span> &nbsp; 10–15 min</div><div class="rail-title">Shop Branding &amp; Authority Content</div><p>Team at work, multiple vehicles in frame, storefront / interior trust signals, and detail process footage.</p></div><div class="rail-item"><div class="rail-time"><span class="pri opt"><span class="dot"></span>Optional</span> &nbsp; Remaining</div><div class="rail-title">Social Filler &amp; B-Roll</div><p>Vertical inserts, Stories, walk-through clips, signage, wheel / detail shots, simple tint support footage.</p></div></div></div>
+<div class="block reveal"><span class="block-label">Shoot Order — Fast Reference</span><div class="chain"><span class="chip"><span class="c-n">1</span><span class="pdot high"></span>Walkthrough</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">2</span><span class="pdot high"></span>Cybertruck Hero</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">3</span><span class="pdot high"></span>Cybertruck Education</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">4</span><span class="pdot high"></span>Ad A-Roll</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">5</span><span class="pdot med"></span>Mercedes Reveal</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">6</span><span class="pdot med"></span>Shop &amp; Supporting</span><span class="arw">&rarr;</span><span class="chip"><span class="c-n">7</span><span class="pdot opt"></span>Social B-Roll</span></div></div>
+
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<section id="s02">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">02</span> Projects</div>
+    <h2 class="section-title reveal">Projects<br>&amp; Packages</h2>
+    <p class="lead reveal">Everything for a vehicle lives in one place — open a project to see its deliverables, ad packages, education and authority angles, talking points, and the shots you can't recreate later. Collapsed by default; tap to expand.</p>
+<div class="acc reveal">
+  <div class="acc-head">
+    <span class="acc-idx">01</span>
+    <div class="acc-titles">
+      <div class="acc-title">Cybertruck PPF</div>
+      <div class="acc-sub"><span class="pri high"><span class="dot"></span>High</span> <span>Hero Project · Authority Anchor</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="block"><span class="block-label">Required Deliverables</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Cybertruck PPF hero ad package: open, talking-head / VO A-roll, proof B-roll, final reveal.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Cybertruck YouTube hero package: opening hook, process coverage, installer explanation, final reveal.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Cybertruck educational ad / reel: PPF vs vinyl vs color PPF.</li></ul></div>
+    <div class="block"><span class="block-label">Ad Packages</span><div class="acc nested reveal">
+  <div class="acc-head">
+    <span class="acc-idx">A</span>
+    <div class="acc-titles">
+      <div class="acc-title">Cybertruck PPF “Future Armor”</div>
+      <div class="acc-sub"><span class="pri high"><span class="dot"></span>High</span> <span>Ad Package</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="ad-split">
+      <div><span class="block-label">Objective</span><p>Generate qualified PPF interest from Cybertruck, Tesla, EV, and high-value vehicle owners.</p></div>
+      <div><span class="block-label">Target Audience</span><p>Cybertruck and Tesla owners first; broader premium vehicle owners second.</p></div>
+      <div><span class="block-label">Story Direction</span><p>Owner anxiety → process reassurance. Show prep, edges, inspection, and reveal as proof.</p></div>
+    </div>
+    <div class="block"><span class="block-label">Top 3 Recommended Hooks</span><div class="hook">
+  <div class="hook-top"><span class="hook-rank">1</span><div class="hook-text">“Most Cybertruck owners are nervous about protecting stainless steel. This is what a careful PPF install actually looks like.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Speaks directly to the core anxiety — stainless is new, expensive, and hard to protect; aligns with the hero project. Strong in both paid Meta and organic.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">2</span><div class="hook-text">“This isn't a normal wrap job. It's stainless, sharp edges, and a Cybertruck that needs PPF installed the right way.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Uses contrast (“not normal”) and specificity (stainless, edges) to frame the project as high-stakes and showcase craftsmanship. Ideal for the Future Armor angle.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">3</span><div class="hook-text">“Stainless looks wild until fingerprints, marks, and chips show up. That's why this Cybertruck is getting PPF.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Paints a clear before/after emotional picture and justifies the service without exaggeration. Pairs with real surface-issue shots; strong organically.</div>
+</div></div>
+    <div class="block"><span class="block-label">Additional Ranked Hooks · #4–10</span><ul class="hook-bank"><li>“If you're paying Cybertruck money, your protection plan shouldn't be an afterthought.”</li><li>“DIY kits are everywhere. This is what happens when a professional shop takes its time on a Cybertruck PPF install.”</li><li>“Edges, corners, and stainless panels: the three places Cybertruck PPF goes wrong—and how we avoid it.”</li><li>“You didn't buy a Cybertruck to watch the stainless age badly. PPF is how we help slow that down.”</li><li>“The Cybertruck's design demands more than a ‘quick wrap.' Here's the level of detail we put into PPF.”</li><li>“One Cybertruck, hundreds of micro decisions. This is the difference between an average install and a premium one.”</li><li>“San Diego sun, freeway miles, and stainless steel—this is why our Cybertruck PPF process is built for real driving.”</li></ul></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Talking Points — Must Communicate</span><ul class="dgm-list tight"><li>Cybertruck stainless and sharp edges are more demanding than typical painted cars.</li><li>PPF helps reduce chips, stains, and visible wear while keeping the truck looking intentional.</li><li>Prep, solution choice, and edge work are where Cybertruck PPF succeeds or fails.</li><li>The shop spends time on inspection and corrections instead of rushing the reveal.</li><li>Owners can call or DM with photos to see realistic look and pricing.</li></ul></div>
+      <div><span class="block-label">Supporting Points</span><ul class="dgm-list tight"><li>DIY kits and quick installs often struggle most on edges and large panels.</li><li>The right PPF package depends on how much the truck is driven and where it's parked.</li><li>Stainless shows fingerprints, streaks, and marks faster than traditional paint.</li><li>PPF reduces damage, it doesn't eliminate it — it's not invincible.</li><li>San Diego sun and freeway miles add extra reasons to consider protection.</li><li>The same approach applies to other high-value vehicles and EVs.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Required Proof Elements</span><p>Prep, squeegee passes, edge work, tight corner shots, final walkaround, team working. Macro edge shots and post-heat inspection steps to answer edge-lift objections.</p></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Top CTA Recommendations</span><ul class="dgm-list tight"><li>“Call the shop to ask what full PPF would look like on your Cybertruck.” — direct, high-intent (paid).</li><li>“DM us photos of your Cybertruck and ask about PPF options and pricing.” — social-native, both channels.</li><li>“Thinking about protecting your Cybertruck? Send us a message with your questions.” — low-friction for research-mode owners.</li></ul></div>
+      <div><span class="block-label">Remaining CTA Options</span><ul class="dgm-list tight"><li>“Ask for a PPF price range for your Cybertruck or Tesla.”</li><li>“Text or DM a photo of your truck and we'll talk through realistic options.”</li><li>“Call if you'd rather have a shop handle the prep and edges for you.”</li><li>“Comment if you're more worried about chips, fingerprints, or long-term finish.”</li><li>“Follow us to see more Cybertruck protection projects.”</li><li>“Save this video for when your Cybertruck delivery date gets closer.”</li><li>“Share this with a Cybertruck owner who still hasn't decided how to protect theirs.”</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Recommended Visual Flow</span><p>Open on raw stainless close-up (fingerprints / panel texture) &rarr; prep and edge footage &rarr; large-panel install &rarr; finished 3/4 reveal &rarr; phone number + handle.</p></div>
+  </div></div>
+</div><div class="acc nested reveal">
+  <div class="acc-head">
+    <span class="acc-idx">B</span>
+    <div class="acc-titles">
+      <div class="acc-title">Cybertruck: PPF vs Vinyl vs Color PPF</div>
+      <div class="acc-sub"><span class="pri high"><span class="dot"></span>High</span> <span>Ad Package</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="ad-split">
+      <div><span class="block-label">Objective</span><p>Position SD Auto Style as the trusted shop owners call or DM when deciding between protection / customization options.</p></div>
+      <div><span class="block-label">Target Audience</span><p>Cybertruck owners in decision mode; Tesla / high-value owners considering wraps or PPF.</p></div>
+      <div><span class="block-label">Story Direction</span><p>Use-case matching — different tools for different owners. Reduce decision friction, not technical overload.</p></div>
+    </div>
+    <div class="block"><span class="block-label">Top 3 Recommended Hooks</span><div class="hook">
+  <div class="hook-top"><span class="hook-rank">1</span><div class="hook-text">“PPF, vinyl, or color PPF on your Cybertruck? Here's the difference in plain English.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Mirrors the exact decision question owners are asking and promises clarity without jargon. Perfect for an educational comparison ad.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">2</span><div class="hook-text">“Cybertruck owners keep asking, ‘Did I choose the wrong wrap or PPF?' Let's talk about what each option really does.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Targets regret / fear of the wrong choice and positions the shop as the voice of clarity. Great for mid-funnel and retargeting.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">3</span><div class="hook-text">“Forget the hype. Your Cybertruck protection choice should match how you drive, park, and plan to keep it.”<span class="conf-tag med">Medium Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Contrarian to trend-driven decisions; appeals to practical owners and positions the brand as thoughtful, not flashy. Slightly stronger organic.</div>
+</div></div>
+    <div class="block"><span class="block-label">Additional Ranked Hooks · #4–10</span><ul class="hook-bank"><li>“Think of vinyl as style, PPF as protection, and color PPF as both. Here's how that plays out on a Cybertruck.”</li><li>“If you plan to change colors every few years, vinyl makes sense. If you care about long-term wear, PPF might.”</li><li>“Vinyl installed dry, PPF installed wet—those methods tell you a lot about how each behaves on sharp edges.”</li><li>“Most debates about Cybertruck wraps skip the boring stuff—like maintenance, edges, and real-world durability.”</li><li>“Color PPF looks insane, but it isn't just ‘fancier vinyl.' Here's what that extra layer actually does for your truck.”</li><li>“Before you drop thousands on any Cybertruck wrap or PPF, understand what you're buying.”</li><li>“There's no one right answer for every Cybertruck owner. There's a right answer for the way you use yours.”</li></ul></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Talking Points — Must Communicate</span><ul class="dgm-list tight"><li>Vinyl is a style / change tool; PPF is a protection tool; color PPF blends both.</li><li>Installation differences (dry vs wet) affect how each handles edges and large panels.</li><li>No option is universally best — it depends on how long the truck is kept, how it's driven, and owner priorities.</li><li>The shop installs all three, so the goal is to explain trade-offs, not push one product.</li><li>Owners can share how they use the truck and get a clear recommendation, not a generic answer.</li></ul></div>
+      <div><span class="block-label">Supporting Points</span><ul class="dgm-list tight"><li>Vinyl wraps are often more affordable up-front and easier to swap out.</li><li>PPF is thicker and designed to help reduce chips and physical wear.</li><li>Color PPF offers visual change plus protection and hydrophobic / self-healing properties.</li><li>Edges and corners are where differences show most clearly over time.</li><li>Wrong expectations lead to frustration; right expectations lead to satisfaction.</li><li>Choosing solely on price or trend is what owners in forums often regret.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Required Proof Elements</span><p>Film samples, Cybertruck finish details, edge close-ups, installer handling materials. A simple on-screen decision cue (use-case → product) and clear vs color PPF side-by-side.</p></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Top CTA Recommendations</span><ul class="dgm-list tight"><li>“Not sure between vinyl, PPF, or color PPF? Call us and tell us how you use your Cybertruck.” — converts education to conversation.</li><li>“DM photos of your Cybertruck and ask which option fits your budget and how you drive.” — tailored guidance.</li><li>“Drop a comment: are you leaning vinyl, clear PPF, or color PPF?” — engagement-focused, organic.</li></ul></div>
+      <div><span class="block-label">Remaining CTA Options</span><ul class="dgm-list tight"><li>“Send us pictures of your truck and we'll walk through realistic pros and cons.”</li><li>“Call if you want to talk through options before spending thousands.”</li><li>“Message us to see real examples of each option we've done locally.”</li><li>“Save this breakdown for when you're ready to decide.”</li><li>“Share this with a friend who keeps changing their mind on wraps.”</li><li>“Follow for more Cybertruck and Tesla protection and customization clips.”</li><li>“Ask for a ballpark price range for each option on your truck.”</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Recommended Visual Flow</span><p>Open on material samples / side-by-side finish close-ups with on-screen text &rarr; edge details &rarr; installer handling materials &rarr; call / DM invitation to help choose.</p></div>
+  </div></div>
+</div><div class="acc nested reveal">
+  <div class="acc-head">
+    <span class="acc-idx">C</span>
+    <div class="acc-titles">
+      <div class="acc-title">Why SD Auto Style</div>
+      <div class="acc-sub"><span class="pri high"><span class="dot"></span>High</span> <span>Ad Package</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="ad-split">
+      <div><span class="block-label">Objective</span><p>Strengthen authority and encourage prospects to call or DM with confidence.</p></div>
+      <div><span class="block-label">Target Audience</span><p>High-value vehicle owners choosing between shops.</p></div>
+      <div><span class="block-label">Story Direction</span><p>High-value vehicle trust backed by real proof — use this week's Cybertruck and Mercedes as evidence.</p></div>
+    </div>
+    <div class="block"><span class="block-label">Top 3 Recommended Hooks</span><div class="hook">
+  <div class="hook-top"><span class="hook-rank">1</span><div class="hook-text">“When Cybertruck and Mercedes owners trust you with full protection and wraps, you're doing something right.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Strong social proof from specific high-value vehicles with no overclaim. Perfect for an authority brand ad using this week's projects.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">2</span><div class="hook-text">“We're the shop people call when their projects are complicated, expensive, or both.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Positions the shop as the go-to for hard jobs; aligns with Cybertruck PPF and Mercedes wrap complexity.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">3</span><div class="hook-text">“Trust isn't built with one glossy reveal video. It's built with the little decisions you don't see.”<span class="conf-tag med">Medium Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Deep, thoughtful authority narrative built on integrity and behind-the-scenes curiosity. Great for process-heavy brand cuts.</div>
+</div></div>
+    <div class="block"><span class="block-label">Additional Ranked Hooks · #4–10</span><ul class="hook-bank"><li>“If handing over your vehicle makes you nervous, you're our kind of client.”</li><li>“We treat Cybertrucks, Mercedes and daily drivers with the same level of obsession.”</li><li>“Prep, edges, and inspection—that's the difference between a job and craftsmanship.”</li><li>“High-value builds aren't where you experiment with shortcuts.”</li><li>“We show our work so you don't have to guess how your car was treated.”</li><li>“Experience means knowing where projects go wrong—and designing around it.”</li><li>“San Diego drivers trust us because they've seen how we work, not just what we post.”</li></ul></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Talking Points — Must Communicate</span><ul class="dgm-list tight"><li>The shop regularly handles high-value and technically demanding vehicles.</li><li>Focus is on process and consistency, not shortcuts.</li><li>Trust is built by showing work and being transparent, not by making big claims.</li><li>Customers choose the shop because they feel confident handing over their vehicles.</li><li>Calls and DMs are welcomed for honest guidance, not just bookings.</li></ul></div>
+      <div><span class="block-label">Supporting Points</span><ul class="dgm-list tight"><li>Cybertruck and Mercedes projects are current examples of capability.</li><li>Prep, edges, and inspection are non-negotiables.</li><li>The same care is applied to daily drivers as to exotics.</li><li>Team experience and training underpin the quality.</li><li>The shop is local, accessible, and visible — owners can see what's going on.</li><li>The team helps people avoid regret by talking through projects upfront.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Required Proof Elements</span><p>Both featured vehicles in one sequence, team at work, close-ups of tools and process, careful handling in clean bays, storefront / interior trust shot, review / gallery proof.</p></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Top CTA Recommendations</span><ul class="dgm-list tight"><li>“Call the shop if you want a team you can trust with a high-value vehicle.” — trust-focused, direct (paid).</li><li>“DM us with photos of your car and what you're thinking—we'll tell you honestly if we're the right fit.” — transparent, consultative.</li><li>“Follow our page to see how vehicles like yours are handled here.” — long-term brand trust.</li></ul></div>
+      <div><span class="block-label">Remaining CTA Options</span><ul class="dgm-list tight"><li>“Ask what we'd recommend for your vehicle before you book anywhere.”</li><li>“Call if you want to talk through your project's risks and options.”</li><li>“Send photos of your current wrap or PPF and ask what's possible next.”</li><li>“Save this if you're planning a big build later this year.”</li><li>“Share this with someone who's scared to drop off their car.”</li><li>“Comment what kind of vehicle you'd trust us with first.”</li><li>“Stop by the shop if you'd rather see how we work in person.”</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Recommended Visual Flow</span><p>Open on Cybertruck + Mercedes in one sequence with team working &rarr; process close-ups (prep, edges, inspection) &rarr; storefront / interior trust shot &rarr; phone + handle.</p></div>
+  </div></div>
+</div></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Educational Opportunities</span><ul class="dgm-list tight"><li>PPF vs vinyl vs color PPF — plain-English comparison that lowers decision friction.</li><li>What makes a premium install different — prep, edges, inspection, finishing standards.</li></ul></div>
+      <div><span class="block-label">Authority Opportunities</span><ul class="dgm-list tight"><li>Craftsmanship you can see — prep, edge work, finishing, inspection as authority proof.</li><li>Why customers trust the shop with high-value vehicles — Cybertruck as live proof.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Talking Points</span><ul class="dgm-list tight"><li>Stainless and sharp edges are more demanding than typical painted cars.</li><li>Prep, solution choice, and edge work are where the install succeeds or fails.</li><li>PPF reduces chips, stains, and visible wear — it's not invincible.</li><li>The shop inspects and corrects instead of rushing the reveal.</li><li>Right product depends on how the truck is driven and where it's parked.</li></ul></div>
+    <div class="block"><span class="block-label">Must-Capture Shots</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Panel prep &amp; inspection</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Edge work + tight corner detail</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Large-panel install visuals</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Final 3/4 reveal &amp; walkaround</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Installer / Mike explanation on camera</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Material samples for the education piece</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Owner reaction or mini testimonial</li></ul></div>
+  </div></div>
+</div><div class="acc reveal">
+  <div class="acc-head">
+    <span class="acc-idx">02</span>
+    <div class="acc-titles">
+      <div class="acc-title">Mercedes Wrap</div>
+      <div class="acc-sub"><span class="pri med"><span class="dot"></span>Medium</span> <span>Prestige Layer · Luxury Transformation</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="block"><span class="block-label">Required Deliverables</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Mercedes hero Reel package with final transformation visuals.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Panel-detail beauty B-roll for social edits.</li></ul></div>
+    <div class="block"><span class="block-label">Ad Packages</span><div class="acc nested reveal">
+  <div class="acc-head">
+    <span class="acc-idx">A</span>
+    <div class="acc-titles">
+      <div class="acc-title">Mercedes-Benz Wrap “Luxury Color Change”</div>
+      <div class="acc-sub"><span class="pri high"><span class="dot"></span>High</span> <span>Ad Package</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="ad-split">
+      <div><span class="block-label">Objective</span><p>Generate wrap interest from Mercedes, luxury, and performance owners.</p></div>
+      <div><span class="block-label">Target Audience</span><p>Mercedes / luxury / performance owners seeking tasteful customization.</p></div>
+      <div><span class="block-label">Story Direction</span><p>Paint preservation + tasteful transformation. Elevated, not loud — the “proper wrap.”</p></div>
+    </div>
+    <div class="block"><span class="block-label">Top 3 Recommended Hooks</span><div class="hook">
+  <div class="hook-top"><span class="hook-rank">1</span><div class="hook-text">“From stock Mercedes to custom finish—without touching the factory paint.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Cleanly combines transformation and paint preservation — the core appeal for luxury owners. Ideal description of a full wrap that protects OEM paint.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">2</span><div class="hook-text">“Want your Mercedes to stand out without looking cheap? This is what a proper wrap looks like.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Addresses the fear of tackiness and positions the shop as tasteful experts / safe hands for the luxury segment.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">3</span><div class="hook-text">“We're changing this Mercedes completely while keeping the original paint protected underneath.”<span class="conf-tag med">Medium Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>A more narrative framing of paint-preservation + transformation. Works well for behind-the-scenes content and Reels.</div>
+</div></div>
+    <div class="block"><span class="block-label">Additional Ranked Hooks · #4–10</span><ul class="hook-bank"><li>“If your Mercedes still looks like every other one in the parking lot, a wrap can fix that without repainting.”</li><li>“Gloss, matte, satin—this is how each finish reads on a Mercedes in real light.”</li><li>“The difference between a quick wrap and a premium Mercedes color change shows in the details.”</li><li>“You don't have to commit to repainting to get the look that actually fits you.”</li><li>“One wrap can turn your Mercedes into a showpiece, a brand asset, or a subtle upgrade—depending on how we design it.”</li><li>“We treat Mercedes panels like tailored suits—curves, edges, and badges all matter.”</li><li>“San Diego sun, events, and social media give your Mercedes a lot of screen time—make sure it's in the right finish.”</li></ul></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Talking Points — Must Communicate</span><ul class="dgm-list tight"><li>Wraps personalize color / finish while leaving OEM paint underneath.</li><li>Proper prep and panel work are critical for a premium result.</li><li>Finish choice (gloss, matte, satin, metallic) dramatically affects how the car reads in different light.</li><li>The shop focuses on tasteful, refined looks, not just loud colors.</li><li>Owners can send photos to discuss ideas and get realistic pricing.</li></ul></div>
+      <div><span class="block-label">Supporting Points</span><ul class="dgm-list tight"><li>Wraps help protect against everyday wear and UV, though they're not permanent shields.</li><li>Wrap removal is possible when owners want to change or return to stock.</li><li>Curves, edges, and badges take extra care; cutting corners shows.</li><li>Mercedes wraps show craftsmanship clearly, which is why shops feature them.</li><li>The approach is to match wrap design to owner personality and use-case.</li><li>Business owners and influencers often use wraps for branding.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Required Proof Elements</span><p>Clean before shot, first peel / panel-lay moment, before/after, close detail of curves and edges, reflections, badges, interior/exterior luxury cues, slow reveal walkaround in flattering light.</p></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Top CTA Recommendations</span><ul class="dgm-list tight"><li>“DM photos of your Mercedes and ask about wrap colors and pricing.” — visual, high-intent (both).</li><li>“Call the shop if you're thinking about a full color change for your Mercedes or luxury car.” — serious buyers (paid).</li><li>“Save this if you're planning a wrap for your Mercedes later this year.” — future-focused pipeline (organic).</li></ul></div>
+      <div><span class="block-label">Remaining CTA Options</span><ul class="dgm-list tight"><li>“Message us to see which finishes would suit your car and lifestyle.”</li><li>“Share this with someone whose Mercedes needs a new look.”</li><li>“Follow for more luxury color change transformations.”</li><li>“Ask for a ballpark price for a full wrap on your vehicle.”</li><li>“Stop by the shop to see film samples and talk ideas.”</li><li>“Comment which finish you'd choose: gloss, matte, satin, or metallic.”</li><li>“Send us pictures of any paint wear—wrap can sometimes help refresh the look.”</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Recommended Visual Flow</span><p>Open on clean before shot &rarr; first peel / panel-lay moment &rarr; panel-detail beauty (curves, badges, reflections) &rarr; slow reveal walkaround in flattering light.</p></div>
+  </div></div>
+</div></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Educational Opportunities</span><ul class="dgm-list tight"><li>Gloss vs matte vs satin — how each finish reads on a Mercedes in real light.</li><li>First-time wrapper guidance — what to expect from a premium color change.</li></ul></div>
+      <div><span class="block-label">Authority Opportunities</span><ul class="dgm-list tight"><li>Tasteful customization — elevated, not loud; the “proper wrap” standard.</li><li>Paint preservation as proof the shop protects value while transforming the look.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Talking Points</span><ul class="dgm-list tight"><li>Wraps personalize color / finish while leaving OEM paint underneath.</li><li>Proper prep and panel work are critical for a premium result.</li><li>Finish choice dramatically changes how the car reads in different light.</li><li>The shop leans tasteful and refined, not loud.</li><li>Owners can send photos to discuss ideas and realistic pricing.</li></ul></div>
+    <div class="block"><span class="block-label">Must-Capture Shots</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Clean before shot</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>First peel / panel-lay moment</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Before/after + final reveal walkaround</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Curves, edges, badges, reflections detail</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Night vs day finish comparison</li></ul></div>
+  </div></div>
+</div><div class="acc reveal">
+  <div class="acc-head">
+    <span class="acc-idx">03</span>
+    <div class="acc-titles">
+      <div class="acc-title">Window Tint</div>
+      <div class="acc-sub"><span class="pri med"><span class="dot"></span>Medium</span> <span>Support Layer · Local Lead-Gen</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="block"><span class="block-label">Required Deliverables</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Window tint ad package with heat / comfort messaging.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Short before/after tint clip for Stories and retargeting.</li></ul></div>
+    <div class="block"><span class="block-label">Ad Packages</span><div class="acc nested reveal">
+  <div class="acc-head">
+    <span class="acc-idx">A</span>
+    <div class="acc-titles">
+      <div class="acc-title">Window Tint “Heat, Comfort &amp; Protection”</div>
+      <div class="acc-sub"><span class="pri med"><span class="dot"></span>Medium</span> <span>Ad Package</span></div>
+    </div>
+    <span class="acc-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+  </div>
+  <div class="acc-body"><div class="acc-body-inner">
+    <div class="ad-split">
+      <div><span class="block-label">Objective</span><p>Generate calls and DMs for tint pricing and availability.</p></div>
+      <div><span class="block-label">Target Audience</span><p>San Diego drivers first, EV / luxury owners second.</p></div>
+      <div><span class="block-label">Story Direction</span><p>Heat & comfort — reframe tint from cosmetic to daily comfort and protection.</p></div>
+    </div>
+    <div class="block"><span class="block-label">Top 3 Recommended Hooks</span><div class="hook">
+  <div class="hook-top"><span class="hook-rank">1</span><div class="hook-text">“Tint isn't just about dark glass. It's about heat, UV, and how your car feels every day.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Reframes tint from cosmetic to comfort / safety with strong daily-life relevance. Ideal for a broad tint ad aimed at everyday drivers.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">2</span><div class="hook-text">“If your car feels like an oven after parking in the sun, tint is the first upgrade to fix it.”<span class="conf-tag ">High Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Directly describes a common experience with a clear problem → solution. Great for call / DM-driven tint leads.</div>
+</div><div class="hook">
+  <div class="hook-top"><span class="hook-rank">3</span><div class="hook-text">“Driving in San Diego with clear glass? Your cabin is working harder than it needs to.”<span class="conf-tag med">Medium Confidence</span></div></div>
+  <div class="hook-why"><span class="wt">Why</span>Local angle plus efficiency framing. Strong for local campaigns and educational content.</div>
+</div></div>
+    <div class="block"><span class="block-label">Additional Ranked Hooks · #4–10</span><ul class="hook-bank"><li>“You notice tint most when you get back into the car—not when you're posting it.”</li><li>“Ceramic tint helps reduce heat and glare without making your car feel too dark.”</li><li>“Your skin, interior, and eyes take the hit when you drive in full sun with clear glass.”</li><li>“If you've ever opened your door and felt a wall of heat, you already know why tint matters.”</li><li>“Tint, done right, is one of the highest-impact upgrades for daily drivers and families.”</li><li>“San Diego sun and freeway miles make tint less of a ‘mod' and more of a comfort upgrade.”</li><li>“Privacy, comfort, and cleaner-looking glass—all from one upgrade.”</li></ul></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Talking Points — Must Communicate</span><ul class="dgm-list tight"><li>Tint helps reduce heat, glare, and UV exposure inside the vehicle.</li><li>Comfort and visibility matter as much as how dark the glass looks.</li><li>Ceramic films perform well without needing to go extremely dark.</li><li>Professional install and legal compliance matter for safety and peace of mind.</li><li>The shop can talk through options based on how and where you drive.</li></ul></div>
+      <div><span class="block-label">Supporting Points</span><ul class="dgm-list tight"><li>Hot cabins are a daily pain point in San Diego's sun.</li><li>Tint can help keep interiors looking better longer (less fading).</li><li>Better daytime privacy is a side benefit many owners appreciate.</li><li>Different shades and performance levels exist; one-size-fits-all isn't ideal.</li><li>Tint pairs well with other protection upgrades but is valuable on its own.</li><li>Before/after temperature and glare differences are noticeable.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Required Proof Elements</span><p>Glass install, side profile, interior comfort shots, bright-day exteriors / hot-cabin setup, POV drive shots through different tint levels, close-ups of finished tint.</p></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Top CTA Recommendations</span><ul class="dgm-list tight"><li>“Call for window tint pricing and availability this week.” — simple, high-intent (paid).</li><li>“DM photos of your windows and ask what tint options are legal and comfortable for you.” — legality + comfort convo.</li><li>“Save this if you're tired of getting into a hot car.” — future demand (organic).</li></ul></div>
+      <div><span class="block-label">Remaining CTA Options</span><ul class="dgm-list tight"><li>“Ask for a price range for tint on your vehicle.”</li><li>“Call if you want to know which tint options will keep you cooler without hurting visibility.”</li><li>“Message us to see examples of tint shades on cars like yours.”</li><li>“Share this with someone who always complains about their car being too hot.”</li><li>“Follow for more before/after tint examples and tips.”</li><li>“Comment what bothers you most: heat, glare, or privacy.”</li><li>“Stop by the shop if you'd rather see tint shades in person.”</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Recommended Visual Flow</span><p>Open on bright exterior sun shot / hot-cabin setup &rarr; glass install + side profile &rarr; interior comfort + POV through tint &rarr; simple call / DM pricing CTA.</p></div>
+  </div></div>
+</div></div>
+    <div class="ad-split block">
+      <div><span class="block-label">Educational Opportunities</span><ul class="dgm-list tight"><li>Window tint for San Diego comfort — heat, glare, UV, and how the car feels daily.</li><li>Legal &amp; quality — which options keep you cooler without hurting visibility.</li></ul></div>
+      <div><span class="block-label">Authority Opportunities</span><ul class="dgm-list tight"><li>Professional install and legal compliance as trust signals.</li><li>Quality film and clean install that stays looking right over time.</li></ul></div>
+    </div>
+    <div class="block"><span class="block-label">Talking Points</span><ul class="dgm-list tight"><li>Tint reduces heat, glare, and UV inside the vehicle.</li><li>Comfort and visibility matter as much as how dark the glass looks.</li><li>Ceramic films perform well without going extremely dark.</li><li>Professional install and legal compliance matter.</li><li>Recommendations depend on how and where you drive.</li></ul></div>
+    <div class="block"><span class="block-label">Must-Capture Shots</span><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Glass install + side profile</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Interior comfort shots</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Bright-day exteriors / hot-cabin setup</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>POV drive through different tint levels</li></ul></div>
+  </div></div>
+</div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<section id="s03">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">03</span> Deliverables</div>
+    <h2 class="section-title reveal">Weekly<br>Deliverables</h2>
+    <p class="lead reveal">Two buckets. Clear the Required Content Outputs before anything else; pull from Opportunity Capture only once Required is locked.</p>
+<div class="ad-split reveal">
+  <div class="panel"><div class="card-sub">Required Content Outputs</div><p style="font-size:0.9rem;color:#a8a49e;margin-bottom:16px;">These are the contracted video assets and production packages that must be fully captured before the shoot concludes.</p><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Cybertruck PPF hero ad package.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Cybertruck YouTube hero package.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Why SD Auto Style authority ad package (Cybertruck + Mercedes proof).</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Mercedes transformation Reel package with final reveal visuals.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Core talking-head A-roll required for the selected ads.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot high"></span>Supporting B-roll required to complete the selected ads and weekly content.</li></ul></div>
+  <div class="card"><div class="card-sub">Opportunity Capture</div><p style="font-size:0.9rem;color:#a8a49e;margin-bottom:16px;">Capture these only when the required content outputs are protected and the opportunity naturally fits the production window.</p><ul class="dgm-list tight" style="list-style:none;"><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Cybertruck educational ad / reel: PPF vs vinyl vs color PPF.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Window tint ad package with heat / comfort messaging.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot med"></span>Customer testimonial or owner interview.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Shop walkthrough and behind-the-scenes footage.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Team culture footage.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Additional educational or authority clips.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Extra vertical social footage and additional process details.</li><li style="padding-left:0;border-top:1px solid var(--border);"><span class="pdot opt"></span>Customer reaction, when naturally available.</li></ul></div>
+</div>
+<div class="panel reveal" style="margin-top:clamp(20px,2.6vw,28px);">
+  <div class="card-sub">Realistic Output — Solo Shooter, 90–120 min</div>
+  <p>2 fully usable ad packages · 1 strong YouTube starter package · 2–4 Reels/Shorts of footage · 4–8 vertical social / Story clips · enough supporting B-roll for one additional organic authority piece in post.</p>
+</div>
+
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<section id="s04">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">04</span> Risks &amp; Cheat Sheet</div>
+    <h2 class="section-title reveal">Risks &amp;<br>Cheat Sheet</h2>
+    <p class="lead reveal">The whole day on one surface — anticipate the five risks, then keep the fast-reference open on the floor.</p>
+<div class="block reveal"><span class="block-label">Production Risks &amp; Fixes</span><div class="card"><div class="risk"><div class="r-risk"><span class="r-x">!</span>Limited access to the best Cybertruck process moments</div><div class="r-mit"><span class="mtag">Fix</span>Confirm vehicle stage on arrival; shoot process-first before any talking-head content.</div></div><div class="risk"><div class="r-risk"><span class="r-x">!</span>Solo-shooter time compression</div><div class="r-mit"><span class="mtag">Fix</span>Film hero project first, batch A-roll in one position, don't overbuild non-required coverage.</div></div><div class="risk"><div class="r-risk"><span class="r-x">!</span>Mercedes model / color not finalized</div><div class="r-mit"><span class="mtag">Fix</span>Keep messaging model-agnostic; focus on luxury transformation and paint preservation.</div></div><div class="risk"><div class="r-risk"><span class="r-x">!</span>Shop noise or interruptions on A-roll</div><div class="r-mit"><span class="mtag">Fix</span>Capture paid-ad A-roll early, in the quietest bay, with a fallback VO plan.</div></div><div class="risk"><div class="r-risk"><span class="r-x">!</span>Content drift into generic hype</div><div class="r-mit"><span class="mtag">Fix</span>Re-anchor every piece to trust, process, decision help, and visible proof.</div></div></div></div>
+<div class="cheat-grid reveal" style="margin-top:clamp(24px,3vw,34px);">
+  <div class="cheat-cell"><div class="ch-tag">Hero</div><ul class="dgm-list tight"><li>Cybertruck PPF reveal + process package.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Shoot Order</div><ul class="dgm-list tight"><li>Walkthrough &rarr; Cybertruck hero &rarr; Cybertruck education &rarr; ad A-roll &rarr; Mercedes reveal &rarr; shop &amp; supporting &rarr; social B-roll.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Top Hooks</div><ul class="dgm-list tight"><li>“Most Cybertruck owners are nervous about protecting stainless steel…”</li><li>“PPF, vinyl, or color PPF on your Cybertruck?…”</li><li>“From stock Mercedes to custom finish—without touching the factory paint.”</li><li>“When Cybertruck and Mercedes owners trust you…”</li><li>“Tint isn't just about dark glass…”</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Top CTAs</div><ul class="dgm-list tight"><li>Call the shop.</li><li>DM photos of the vehicle.</li><li>Ask for pricing.</li><li>Send questions about the right option.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Talking Points</div><ul class="dgm-list tight"><li>Prep, edges, finishing = where premium shows.</li><li>Right option depends on how they use the vehicle.</li><li>Built for high-value, detail-sensitive work.</li><li>Trust over hype.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Must-Capture Video</div><ul class="dgm-list tight"><li><span class="pdot high"></span>Cybertruck prep, install, edge work, reveal.</li><li><span class="pdot med"></span>Mercedes before/after + reveal.</li><li><span class="pdot high"></span>Mike A-roll.</li><li><span class="pdot high"></span>Storefront + supporting B-roll.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Hero YouTube</div><ul class="dgm-list tight"><li>Protecting a Tesla Cybertruck the Right Way | Full PPF Install in San Diego.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Authority Content</div><ul class="dgm-list tight"><li>Use both vehicles to prove trust, craftsmanship, careful execution.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Advertising Assets</div><ul class="dgm-list tight"><li>Tight opening visuals, proof-rich B-roll, clean CTA end cards.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Organic Social Footage</div><ul class="dgm-list tight"><li>Vertical close-ups, reveal turns, prep loops, talking-head one-liners.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Educational Content</div><ul class="dgm-list tight"><li>PPF vs vinyl vs color PPF; what makes a premium install different.</li></ul></div>
+  <div class="cheat-cell"><div class="ch-tag">Supporting B-Roll</div><ul class="dgm-list tight"><li>Shop environment, team-at-work, storefront, process details, vertical inserts.</li></ul></div>
+</div>
+
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<section id="s05">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">05</span> YouTube &amp; Final Focus</div>
+    <h2 class="section-title reveal">Hero YouTube<br>&amp; Final Focus</h2>
+    <div class="ad-split reveal">
+<div class="card">
+  <div class="card-sub">Hero YouTube · Cybertruck</div>
+  <div class="card-title" style="font-size:clamp(1.2rem,2.4vw,1.6rem);">Protecting a Tesla Cybertruck the Right Way | Full PPF Install in San Diego</div>
+  <span class="mlabel">Opening Hook</span>
+  <p class="serif" style="font-size:1.05rem;">“Most Cybertruck owners are confused about what to do with stainless steel. Today, this truck gets protected the right way—from prep to edges to final finish.”</p>
+  <span class="mlabel">Chapters</span>
+  <ul class="dgm-list tight"><li>Why Cybertruck protection is different</li><li>Prep and panel strategy</li><li>Installing PPF on stainless and edges</li><li>PPF vs vinyl vs color PPF</li><li>Final reveal and takeaways</li></ul>
+</div>
+<div class="card">
+  <div class="card-sub">Thumbnail &amp; Close</div>
+  <p>Finished Cybertruck 3/4 angle, edge macro inset, clean lighting. Text: “Cybertruck PPF Done Right.”</p>
+  <span class="mlabel">Supporting Shots</span>
+  <p>Prep close-ups, edge work, large-panel install, installer explanation, full walkaround, any owner reaction.</p>
+  <span class="mlabel">Ending / CTA</span>
+  <p>Final reveal + brief aftercare mention. “Call or DM SD Auto Style if you want help choosing the right protection for your Cybertruck or Tesla.”</p>
+</div>
+</div>
+<div class="pull reveal" style="max-width:70ch;margin-top:clamp(30px,4vw,44px);">Approach this shoot like a proof-gathering mission, not a content grab. Every clip should reinforce trust, confidence, and local credibility — and serve advertising, organic, education, authority, long-form, sales, and evergreen use at once.</div>
+<div class="asset-row reveal">
+  <span class="asset-chip">Paid Advertising</span><span class="asset-chip">Organic Social</span><span class="asset-chip">Educational Content</span><span class="asset-chip">Authority Content</span><span class="asset-chip">Long-Form Video</span><span class="asset-chip">Sales Assets</span><span class="asset-chip">Evergreen Video Assets</span><span class="asset-chip">Supporting B-Roll</span>
+</div>
+
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <div class="lockup">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+    <div class="footer-mark">Produce With Intention</div>
+    <div class="footer-tag">Leave with the proof. Everything else is post.</div>
+    <div class="footer-meta">SD Auto Style × Daily Grind Media — Production OS · Production Brief</div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.acc-head').forEach(function(h){
+  h.addEventListener('click', function(e){
+    e.stopPropagation();
+    h.closest('.acc').classList.toggle('open');
+  });
+});
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>
